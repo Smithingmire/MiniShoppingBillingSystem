@@ -8,6 +8,7 @@ import com.minishoppingbillingsystem.model.User;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -186,7 +187,7 @@ public class MainDashboard extends JFrame {
 
     private void refreshStats() {
         try {
-            double todayTotal = billdao.getTodayTotalAmount(currentUser.getId());
+            BigDecimal todayTotal = billdao.getTodayTotalAmount(currentUser.getId());
             int lowStock = productdao.countLowStock(currentUser.getId());
             todayTotalLabel.setText("₹ " + String.format("%.2f", todayTotal));
             lowStockLabel.setText(lowStock + " items");
@@ -231,4 +232,9 @@ public class MainDashboard extends JFrame {
             loadHistory();
         } catch (Exception ignored) {}
     }
+    
+    public User getCurrentUser() {
+    return currentUser;
+}
+
 }

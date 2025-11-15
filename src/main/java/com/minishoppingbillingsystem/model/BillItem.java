@@ -11,6 +11,7 @@ public class BillItem {
     private BigDecimal gstAmount;
     private BigDecimal lineTotal;
 
+    // getters / setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public int getBillId() { return billId; }

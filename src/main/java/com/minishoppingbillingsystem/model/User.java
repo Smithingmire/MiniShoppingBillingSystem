@@ -1,5 +1,7 @@
 package com.minishoppingbillingsystem.model;
 
+import java.util.Date;
+
 public class User {
     private int id;
     private String username;
@@ -9,7 +11,9 @@ public class User {
     private String mobile;
     private String gstin;
     private String ownerName;
+    private Date createdAt;
 
+    // getters / setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public String getUsername() { return username; }
@@ -26,4 +30,6 @@ public class User {
     public void setGstin(String gstin) { this.gstin = gstin; }
     public String getOwnerName() { return ownerName; }
     public void setOwnerName(String ownerName) { this.ownerName = ownerName; }
+    public Date getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Date createdAt) { this.createdAt = createdAt; }
 }

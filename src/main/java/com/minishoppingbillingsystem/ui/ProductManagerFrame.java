@@ -113,35 +113,44 @@ public class ProductManagerFrame extends JFrame {
 
         // Actions
         addBtn.addActionListener(e -> {
-            try {
-                String sku = skuF.getText().trim();
-                String name = nameF.getText().trim();
-                BigDecimal price = new BigDecimal(priceF.getText().trim());
-                BigDecimal gst = new BigDecimal(gstF.getText().trim());
-                int stock = Integer.parseInt(stockF.getText().trim());
-                if (sku.isEmpty() || name.isEmpty()) {
-                    JOptionPane.showMessageDialog(this,"Barcode & Name required");
-                    return;
-                }
+    try {
+        String sku = skuF.getText().trim();
+        String name = nameF.getText().trim();
+        BigDecimal price = new BigDecimal(priceF.getText().trim());
+        BigDecimal gst = new BigDecimal(gstF.getText().trim());
+        int stock = Integer.parseInt(stockF.getText().trim());
 
-                Product p = new Product();
-                p.setSku(sku);
-                p.setName(name);
-                p.setPrice(price);
-                p.setGstRate(gst);
-                p.setStock(stock);
+        if (sku.isEmpty() || name.isEmpty()) {
+            JOptionPane.showMessageDialog(this,"Barcode & Name required");
+            return;
+        }
 
-                boolean ok = productdao.addProduct(p, currentUser.getId()); // ✅ use currentUser here
-                if (ok) {
-                    JOptionPane.showMessageDialog(this,"Product added");
-                    skuF.setText(""); nameF.setText(""); priceF.setText(""); gstF.setText(""); stockF.setText("");
-                    loadProducts();
-                    if (dashboard != null) dashboard.refreshStatsIfAvailable();
-                } else JOptionPane.showMessageDialog(this,"Failed to add product (maybe barcode exists)");
-            } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this,"Enter valid numeric values for Price/GST/Stock");
-            }
-        });
+        Product p = new Product();
+        p.setSku(sku);
+        p.setName(name);
+        p.setPrice(price);
+        p.setGstRate(gst);
+        p.setStock(stock);
+
+        boolean ok = productdao.addProduct(p, dashboard.getCurrentUser().getId());
+
+        if (ok) {
+            JOptionPane.showMessageDialog(this,"Product added");
+            skuF.setText(""); nameF.setText(""); priceF.setText(""); gstF.setText(""); stockF.setText("");
+            loadProducts();
+            dashboard.refreshStatsIfAvailable();
+        } 
+        else {
+            JOptionPane.showMessageDialog(this,"Failed to add product (maybe barcode exists)");
+        }
+
+    } catch (NumberFormatException ex) {
+        JOptionPane.showMessageDialog(this,"Enter valid numeric values for Price/GST/Stock");
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this,"Error: " + ex.getMessage());
+    }
+});
+
 
         editBtn.addActionListener(e -> {
             int r = table.getSelectedRow();
